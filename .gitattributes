@@ -1,0 +1,43 @@
+# ==========================================
+# Git Line Ending Configuration
+# ==========================================
+
+# Auto detect text files and normalize line endings to LF
+* text=auto
+
+# Python Files
+*.py text eol=lf
+*.pyw text eol=lf
+
+# Django/Web Files
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+
+# Shell Scripts
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Windows Scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Configuration Files
+.env text eol=lf
+.gitignore text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.ini text eol=lf
+*.toml text eol=lf
+
+# Binary Files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.db binary
+*.sqlite3 binary

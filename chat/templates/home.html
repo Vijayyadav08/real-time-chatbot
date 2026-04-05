@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chatbot</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ece5dd;
+}
+
+.chat-container {
+    width: 360px;
+    height: 600px;
+    margin: 20px auto;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.chat-header {
+    background: #075e54;
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    background: #e5ddd5;
+}
+
+.message {
+    max-width: 75%;
+    padding: 8px 12px;
+    margin: 6px 0;
+    border-radius: 7px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.user {
+    background: #dcf8c6;
+    margin-left: auto;
+}
+
+.bot {
+    background: #fff;
+    border: 1px solid #ddd;
+}
+
+.chat-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.chat-input button {
+    margin-left: 10px;
+    padding: 10px 15px;
+    border-radius: 50%;
+    border: none;
+    background: #075e54;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">🤖 Chatbot</div>
+
+    <div class="chat-messages" id="chatBox"></div>
+
+    <div class="chat-input">
+        <input type="text" id="messageInput" placeholder="Type a message">
+        <button onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+<script>
+const socket = new WebSocket("ws://127.0.0.1:8000/ws/chat/");
+const chatBox = document.getElementById("chatBox");
+const input = document.getElementById("messageInput");
+
+socket.onopen = () => {
+    addMessage("Bot connected successfully", "bot");
+};
+
+socket.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    addMessage(data.message, "bot");
+};
+
+socket.onerror = () => {
+    addMessage("Connection error", "bot");
+};
+
+function sendMessage() {
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    addMessage(msg, "user");
+    socket.send(JSON.stringify({ message: msg }));
+    input.value = "";
+}
+
+function addMessage(text, type) {
+    const div = document.createElement("div");
+    div.className = `message ${type}`;
+    div.innerText = text;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+input.addEventListener("keypress", function (e) {
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>
